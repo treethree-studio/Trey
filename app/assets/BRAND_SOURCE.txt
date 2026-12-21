@@ -1,2 +1,0 @@
-The home screen logo is restored from logo.base64. Windows app.ico is generated from the product owner's app-icon.png for the installed app, shortcuts, and .treeboard file association.
-Current official logo blob: b8df87436894870eac08993a59fbdded623a0828.
