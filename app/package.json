@@ -1,13 +1,15 @@
 {
-  "name": "pretend-tree-whiteboard",
+  "name": "trey-whiteboard",
   "version": "0.3.1-alpha",
-  "description": "假装一棵树 - 本地优先极简白板",
+  "description": "Trey - 本地优先极简白板",
   "main": "main.js",
-  "productName": "假装一棵树",
+  "productName": "Trey",
   "author": "Pretend Tree",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
+    "check:brand": "node scripts/check-brand.cjs",
+    "predist:win": "npm run check:brand",
     "dist:win": "electron-builder --win nsis --x64"
   },
   "devDependencies": {
@@ -16,7 +18,7 @@
   },
   "build": {
     "appId": "com.pretendtree.whiteboard",
-    "productName": "假装一棵树",
+    "productName": "Trey",
     "asar": true,
     "directories": {
       "output": "dist"
@@ -42,13 +44,15 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "假装一棵树"
+      "shortcutName": "Trey",
+      "installerIcon": "assets/app.ico",
+      "uninstallerIcon": "assets/app.ico"
     },
     "fileAssociations": [
       {
         "ext": "treeboard",
-        "name": "假装一棵树 白板",
-        "description": "假装一棵树 白板文件",
+        "name": "Trey 白板",
+        "description": "Trey 白板文件",
         "icon": "assets/app.ico",
         "role": "Editor"
       }
