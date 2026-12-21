@@ -3,7 +3,23 @@ const fs = require('fs');
 const path = require('path');
 const { randomUUID } = require('node:crypto');
 
-app.setName('假装一棵树');
+app.setName('Trey');
+
+// Seed a new Trey profile once. Keep the old app's settings and board files intact.
+function importExistingSettings() {
+  const target = path.join(app.getPath('userData'), 'settings.json');
+  if (fs.existsSync(target)) return;
+  const legacy = path.join(app.getPath('appData'), '假装一棵树', 'settings.json');
+  if (!fs.existsSync(legacy)) return;
+  try {
+    const settings = JSON.parse(fs.readFileSync(legacy, 'utf8'));
+    if (typeof settings?.saveDirectory !== 'string' || !Array.isArray(settings.recentFiles)) return;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(legacy, target, fs.constants.COPYFILE_EXCL);
+  } catch (err) {
+    if (err.code !== 'EEXIST') console.warn('Unable to import previous whiteboard settings', err);
+  }
+}
 
 const singleInstance = app.requestSingleInstanceLock();
 if (!singleInstance) {
@@ -21,7 +37,7 @@ function userDataPath(name) {
 
 function defaultSettings() {
   return {
-    saveDirectory: path.join(app.getPath('documents'), '假装一棵树'),
+    saveDirectory: path.join(app.getPath('documents'), 'Trey'),
     recentFiles: []
   };
 }
@@ -148,6 +164,7 @@ function recentMetadata(filePath) {
 
 function createWindow() {
   mainWindow = new BrowserWindow({
+    title: 'Trey',
     width: 1360,
     height: 900,
     minWidth: 980,
@@ -215,6 +232,8 @@ app.on('second-instance', (_event, argv) => {
 });
 
 app.whenReady().then(async () => {
+  if (!singleInstance) return;
+  importExistingSettings();
   createWindow();
   const filePath = findTreeboardArg(process.argv.slice(1));
   if (filePath) await openEditor(path.resolve(filePath));
@@ -276,7 +295,7 @@ ipcMain.handle('board:open-dialog', async () => {
   const result = await dialog.showOpenDialog(mainWindow, {
     title: '打开白板',
     properties: ['openFile'],
-    filters: [{ name: '假装一棵树 白板', extensions: ['treeboard'] }]
+    filters: [{ name: 'Trey 白板', extensions: ['treeboard'] }]
   });
   if (result.canceled || !result.filePaths[0]) return { ok: false };
   const filePath = result.filePaths[0];
@@ -336,7 +355,7 @@ ipcMain.handle('board:save-as', async (_event, board) => {
     const result = await dialog.showSaveDialog(mainWindow, {
       title: '另存白板',
       defaultPath: path.join(app.getPath('documents'), suggested),
-      filters: [{ name: '假装一棵树 白板', extensions: ['treeboard'] }]
+      filters: [{ name: 'Trey 白板', extensions: ['treeboard'] }]
     });
     if (result.canceled || !result.filePath) return { ok: false, canceled: true };
     if (path.extname(result.filePath).toLowerCase() !== '.treeboard') {

@@ -1,12 +1,12 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'Continue'
 $ElectronVersion = '44.3.0'
-$ProductName = '假装一棵树'
+$ProductName = 'Trey'
 $AppId = 'PretendTreeWhiteboard'
 $InstallDir = Join-Path $env:LOCALAPPDATA $AppId
 $PackageRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $AppSource = Join-Path $PackageRoot 'app'
-$TempRoot = Join-Path $env:TEMP ("pretend-tree-install-" + [Guid]::NewGuid().ToString('N'))
+$TempRoot = Join-Path $env:TEMP ("trey-install-" + [Guid]::NewGuid().ToString('N'))
 $ZipPath = Join-Path $TempRoot 'electron.zip'
 $RuntimeDir = Join-Path $TempRoot 'runtime'
 $BundledZip = Join-Path $PackageRoot "electron-v$ElectronVersion-win32-x64.zip"
@@ -170,7 +170,7 @@ try {
   $UninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\PretendTreeWhiteboard'
   New-Item $UninstallKey -Force | Out-Null
   Set-ItemProperty $UninstallKey -Name DisplayName -Value $ProductName
-  Set-ItemProperty $UninstallKey -Name DisplayVersion -Value '0.1.0-alpha'
+  Set-ItemProperty $UninstallKey -Name DisplayVersion -Value (Get-Content -LiteralPath (Join-Path $AppSource 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
   Set-ItemProperty $UninstallKey -Name Publisher -Value $ProductName
   if (Test-Path $IconPath) { Set-ItemProperty $UninstallKey -Name DisplayIcon -Value $IconPath }
   Set-ItemProperty $UninstallKey -Name InstallLocation -Value $InstallDir
