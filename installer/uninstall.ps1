@@ -1,6 +1,6 @@
-$ErrorActionPreference = 'SilentlyContinue'
+﻿$ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Windows.Forms
-$ProductName = '假装一棵树'
+$ProductName = 'Trey'
 $AppId = 'PretendTreeWhiteboard'
 $InstallDir = Join-Path $env:LOCALAPPDATA $AppId
 
