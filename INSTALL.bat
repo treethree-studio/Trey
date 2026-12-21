@@ -1,11 +1,11 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-title Pretend Tree Whiteboard - Installer
+title Trey - Installer
 
 echo.
 echo ===============================================
-echo   Pretend Tree Whiteboard - Windows Installer
+echo   Trey - Windows Installer
 echo ===============================================
 echo.
 echo Package folder:
